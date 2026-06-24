@@ -13,13 +13,13 @@ def get_contract(id):
         return contract, 200
     else:
         return {"error": "Contract not found"}, 404
-    
+
 @app.route('/customer/<customer_name>')
 def get_customer(customer_name):
     if customer_name.lower() in [c.lower() for c in customers]:
         return make_response('', 204)
     else:
-        return {"error": "Customer not found"}, 404    
-
+        return {"error": "Customer not found"}, 404
+    
 if __name__ == '__main__':
     app.run(port=5555, debug=True)
